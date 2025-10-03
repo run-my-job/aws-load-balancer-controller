@@ -1,17 +1,11 @@
 name: tag-release
 
-on:
-  push:
-    branches:
-      - main
-      - 'release-*'
-    paths:
-      - version.txt
-
+on: push
 jobs:
   tag-release:
-    if: ${{ github.repository == 'kubernetes-sigs/aws-load-balancer-controller' }}
-    runs-on: ubuntu-latest
+    if: ${{ github.repository == 'kubernetes-sigs/aws-load-balancer-controller' 
+      }}
+    runs-on: puzl-ubuntu-latest
 
     permissions:
       contents: write
@@ -21,5 +15,6 @@ jobs:
         with:
           fetch-depth: 0
       - run: /usr/bin/git config --global user.email actions@github.com
-      - run: /usr/bin/git config --global user.name 'GitHub Actions Release Tagger'
+      - run: /usr/bin/git config --global user.name 'GitHub Actions Release 
+          Tagger'
       - run: hack/tag-release.sh

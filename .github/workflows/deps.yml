@@ -1,27 +1,10 @@
 name: "Dependency Review"
-on:
-  push:
-    branches:
-      - main
-      - 'release-*'
-  pull_request:
-  workflow_dispatch:
-    inputs:
-      head_ref:
-        description: 'HEAD git reference (tag/branch/commit) to analyze'
-        required: true
-        default: 'main'
-        type: string
-      base_ref:
-        description: 'Base git reference (tag/branch/commit) to compare against head_ref'
-        required: true
-        default: 'main'
-        type: string
+on: push
 permissions:
   contents: read
 jobs:
   dependency-review:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: "Checkout Repository"
         uses: actions/checkout@v4
@@ -30,10 +13,12 @@ jobs:
       - name: "Dependency Review"
         uses: actions/dependency-review-action@v4
         with:
-          base-ref: ${{ inputs.base_ref || github.event.pull_request.base.sha || 'main' }}
-          head-ref: ${{ inputs.head_ref || github.event.pull_request.head.sha || github.ref }}
+          base-ref: ${{ inputs.base_ref || github.event.pull_request.base.sha ||
+            'main' }}
+          head-ref: ${{ inputs.head_ref || github.event.pull_request.head.sha ||
+            github.ref }}
   govulncheck:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: "Checkout Repository"
         uses: actions/checkout@v4
